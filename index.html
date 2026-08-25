@@ -1,0 +1,503 @@
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<style>
+canvas {
+    position:absolute;
+    
+}
+body{
+    margin:0;
+    padding:0;
+    border:0;
+}
+textarea { resize: none; }
+</style>
+<title>compootor</title>
+</head>
+<body oncontextmenu="return false;">
+<!---->
+    
+    <div id="gameCoreData">
+        <script>
+
+            // Function that returns a Promise
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    
+    img.onload = () => resolve(img);
+    img.onerror = (err) => reject(err);
+    
+    img.src = src; 
+  });
+}
+function formatTime(time) {
+    const h = Math.floor(time / 3600);
+    const m = Math.floor(time / 60) % 60;
+    const s = Math.floor(time) % 60;
+    return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function wrapText(ctx, x, y, width, text) {
+    const lineHeight = parseInt(ctx.font, 10);
+
+    const charWidth = ctx.measureText("M").width;
+    const maxChars = Math.max(1, Math.floor(width / charWidth));
+
+    let line = "";
+    let cy = y;
+
+    const words = text.split(" ");
+
+    for (let word of words) {
+        while (word.length > maxChars) {
+            if (line.length > 0) {
+                ctx.fillText(line, x, cy);
+                cy += lineHeight;
+                line = "";
+            }
+            ctx.fillText(word.slice(0, maxChars), x, cy);
+            cy += lineHeight;
+            word = word.slice(maxChars);
+        }
+
+        const test = line.length === 0 ? word : line + " " + word;
+
+        if (test.length <= maxChars) {
+            line = test;
+        } else {
+            ctx.fillText(line, x, cy);
+            cy += lineHeight;
+            line = word;
+        }
+    }
+
+    if (line.length > 0) {
+        ctx.fillText(line, x, cy);
+    }
+}
+
+const rand  = (min = 1, max = min + (min = 0)) => Math.random() * (max - min) + min;
+
+const hexCol = (r,g,b,a) => "#" +
+     ((r > 255 ? 255 : r < 0 ? 0 : r) | 0).toString(16).padStart(2, "0") +
+     ((g > 255 ? 255 : g < 0 ? 0 : g) | 0).toString(16).padStart(2, "0") +
+     ((b > 255 ? 255 : b < 0 ? 0 : b) | 0).toString(16).padStart(2, "0") +
+     ((a > 255 ? 255 : a < 0 ? 0 : a) | 0).toString(16).padStart(2, "0");
+function shuffle(array) {
+  let currentIndex = array.length;
+
+  while (currentIndex != 0) {
+
+    let randomIndex = Math.floor(Math.random() * currentIndex);
+    currentIndex--;
+
+    [array[currentIndex], array[randomIndex]] = [
+      array[randomIndex], array[currentIndex]];
+  }
+}
+
+
+        
+            const cat=new Image();
+            cat.src="res/cat.png";
+            const apocalypse_bg=new Image();
+            apocalypse_bg.src="res/apocalypse_bg.png";
+
+            const mm_bg=new Image();
+            mm_bg.src="res/mm_bg.png";
+            const mm_pink=new Image();
+            mm_pink.src="res/mm_pink.png";
+            const mm_mage=new Image();
+            mm_mage.src="res/mm_mage.png";
+            const mm_tt=new Image();
+            mm_tt.src="res/mm_tt.png";
+            const mm_play=new Image();
+            mm_play.src="res/mm_play.png";
+            const mm_play2=new Image();
+            mm_play2.src="res/mm_play2.png";
+
+            
+            const star1=new Image();
+            star1.src="res/star1.png";
+            const star2=new Image();
+            star2.src="res/star2.png";
+            const star3=new Image();
+            star3.src="res/star3.png";
+            const star4=new Image();
+            star4.src="res/star4.png";
+
+            const knifeimg=new Image();
+            knifeimg.src="res/knife.png";
+
+            const houseImgs=[];
+            for(let i=0;i<12;i++){
+                houseImgs.push(new Image());
+            houseImgs[i].src="res/house"+(i+1)+".png";
+            }
+            houseImgs.push(new Image());
+            houseImgs[12].src="res/decrepit_house.png";
+            const grass=new Image();
+            grass.src="res/grass.png";
+            const lit_oven=new Image();
+            lit_oven.src="res/lit_oven.png";
+     
+            const tiling_paths=new Image();
+            tiling_paths.src="res/tiling_paths.png";
+            const fire_arrow=new Image();
+            fire_arrow.src="res/fire_arrow.png";
+            const heartburn_meter=new Image();
+            heartburn_meter.src="res/heartburn_meter.png";
+            const heartburn_meter_fill=new Image();
+            heartburn_meter_fill.src="res/heartburn_meter_fill.png";
+            const mage=new Image();
+            mage.src="res/mage.png";
+            const decrepit_house=new Image();
+            decrepit_house.src="res/decrepit_house.png";
+            const tree=new Image();
+            tree.src="res/tree.png";
+            const water_long_1=new Image();
+            water_long_1.src="res/water_long_1.png";
+            const water_short_1=new Image();
+            water_short_1.src="res/water_short_1.png";
+            const knightguypng=new Image();
+            knightguypng.src="res/knightguy.png";
+            const knightguy_outline=new Image();
+            knightguy_outline.src="res/knightguy_outline.png";
+
+            
+            const wtfmage=new Image();
+            wtfmage.src="res/wtfmage.png";
+            const wtfknight=new Image();
+            wtfknight.src="res/wtfknight.png";
+            const altar_outline=new Image();
+            altar_outline.src="res/altar_outline.png";
+            const enemy_outline=new Image();
+            enemy_outline.src="res/enemy_outline.png";
+
+            
+            const press_space_up=new Image();
+            press_space_up.src="res/press_space_up.png";
+            const press_space_down=new Image();
+            press_space_down.src="res/press_space_down.png";
+            
+            const tut_interior=new Image();
+            tut_interior.src="res/tut_interior.png";
+            const mage_alert=new Image();
+            mage_alert.src="res/mage_alert.png";
+            const enemy_armed=new Image();
+            enemy_armed.src="res/enemy_armed.png";
+            const enemyImg=new Image();
+            enemyImg.src="res/enemy.png";
+            const fillerball=new Image();
+            fillerball.src="res/fillerball.png";
+            const onmage_exclamationmark=new Image();
+            onmage_exclamationmark.src="res/onmage_exclamationmark.png";
+
+            const shieldImg=new Image();
+            shieldImg.src="res/shield.png";
+            const shieldShard=new Image();
+            shieldShard.src="res/shieldShard.png";
+            
+            const interior=new Image();
+            interior.src="res/interior.png";
+            const painting=new Image();
+            painting.src="res/painting.png";
+            const table=new Image();
+            table.src="res/table.png";
+            const oven=new Image();
+            oven.src="res/oven.png";
+            const doorshadow=new Image();
+            doorshadow.src="res/doorshadow.png";
+            const basement_entrance=new Image();
+            basement_entrance.src="res/basement_entrance.png";
+            const basement1=new Image();
+            basement1.src="res/basement1.png";
+            const bigbasement=new Image();
+            bigbasement.src="res/bigbasement.png";
+            const finalbasement=new Image();
+            finalbasement.src="res/finalbasement.png";
+            const basement1_altar=new Image();
+            basement1_altar.src="res/basement1_altar.png";
+            const altarpng=new Image();
+            altarpng.src="res/altar.png";
+            const deadaltar=new Image();
+            deadaltar.src="res/deadaltar.png";
+            const altarshard=new Image();
+            altarshard.src="res/altarshard.png";
+            const vasepng=new Image();
+            vasepng.src="res/vase.png";
+            
+            const explosionsheet=new Image();
+            explosionsheet.src="res/explosionsheet.png";
+
+            
+            const oven_outline=new Image();
+            oven_outline.src="res/oven_outline.png";
+            const ovenshard=new Image();
+            ovenshard.src="res/ovenshard.png";
+            const tableshard=new Image();
+            tableshard.src="res/tableshard.png";
+            const paintingshard=new Image();
+            paintingshard.src="res/paintingshard.png";
+
+            
+            const deadtree=new Image();
+            deadtree.src="res/deadtree.png";
+            
+            const tree_outline=new Image();
+            tree_outline.src="res/tree_outline.png";
+            
+            const vaseshard1=new Image();
+            vaseshard1.src="res/vaseshard1.png";
+const vaseshard2=new Image();
+            vaseshard2.src="res/vaseshard2.png";
+const vaseshard3=new Image();
+            vaseshard3.src="res/vaseshard3.png";
+const vaseshard4=new Image();
+            vaseshard4.src="res/vaseshard4.png";
+const vaseshard5=new Image();
+            vaseshard5.src="res/vaseshard5.png";
+const vaseshard6=new Image();
+            vaseshard6.src="res/vaseshard6.png";
+
+
+
+            const sheet=new Image();
+            sheet.src="res/micro041.png";
+            const backdrop=new Image();
+            backdrop.src="res/backdrop.png";
+            const grassstonetile=new Image();
+            grassstonetile.src="res/grassstonetile.png";
+            const stonetile=new Image();
+            stonetile.src="res/stonetile.png";
+            const chest=new Image();
+            chest.src="res/chest.png";
+            const spring=new Image();
+            spring.src="res/spring.png";
+            const spikes=new Image();
+            spikes.src="res/spikes.png";
+            const skelly=new Image();
+            skelly.src="res/skelly.png";
+            const dahero=new Image();
+            dahero.src="res/dahero.png";
+
+
+            const leftclick=new Image();
+            leftclick.src="res/leftclick.png";
+            const noclick=new Image();
+            noclick.src="res/noclick.png";
+            const rightclick=new Image();
+            rightclick.src="res/rightclick.png";
+
+            const leftclick_pointer=new Image();
+            leftclick_pointer.src="res/leftclick_pointer.png";
+            const noclick_pointer=new Image();
+            noclick_pointer.src="res/noclick_pointer.png";
+            const rightclick_pointer=new Image();
+            rightclick_pointer.src="res/rightclick_pointer.png";
+
+            
+            const ufoimg=new Image();
+            ufoimg.src="res/ufo.png";
+            
+            const menu=new Image();
+            menu.src="res/menu.png";
+            
+            const crosshair_cursor=new Image();
+            crosshair_cursor.src="res/crosshair_cursor.png";
+
+            const heartImg=new Image();
+            heartImg.src="res/heart.png";
+            const orbImg=new Image();
+            orbImg.src="res/bigorb.png";
+            
+            const wall_tiles=new Image();
+            wall_tiles.src="res/wall_tiles.png";
+            
+            const pipes_bg=new Image();
+            pipes_bg.src="res/pipes_bg.png";
+            const column_parallax=new Image();
+            column_parallax.src="res/column_parallax.png";
+
+            const redlight=new Image();
+            redlight.src="res/redlight.png";
+
+
+
+            const broken_tube=new Image();
+            broken_tube.src="res/broken_tube.png";
+
+            
+            const tubefront=new Image();
+            tubefront.src="res/tube-front.png";
+            const tubeback=new Image();
+            tubeback.src="res/tube-back.png";
+            const tubebubbles=new Image();
+            tubebubbles.src="res/tube-bubbles.png";
+            const floatingfrog=new Image();
+            floatingfrog.src="res/floatingfrog.png";
+
+
+
+            
+            const frog_idle=new Image();
+            frog_idle.src="res/frog_idle.png";
+            
+            const frog_idle0right=new Image();
+            frog_idle0right.src="res/frog_idle0right.png";
+            const frog_idle0left=new Image();
+            frog_idle0left.src="res/frog_idle0left.png";
+            const frog_idle1up=new Image();
+            frog_idle1up.src="res/frog_idle1up.png";
+            const frog_idle1down=new Image();
+            frog_idle1down.src="res/frog_idle1down.png";
+            const frog_idle2left=new Image();
+            frog_idle2left.src="res/frog_idle2left.png";
+            const frog_idle2right=new Image();
+            frog_idle2right.src="res/frog_idle2right.png";
+            const frog_idle3down=new Image();
+            frog_idle3down.src="res/frog_idle3down.png";
+            const frog_idle3up=new Image();
+            frog_idle3up.src="res/frog_idle3up.png";
+
+
+
+
+            const frog_jump=new Image();
+            frog_jump.src="res/frog_jump.png";
+            const frog_jump_flipped=new Image();
+            frog_jump_flipped.src="res/frog_jump_flipped.png";
+
+
+            const exitsign=new Image();
+            exitsign.src="res/exitsign.png";
+            const freedom=new Image();
+            freedom.src="res/freedom.png";
+
+
+
+            const bulletlol=new Image();
+            bulletlol.src="res/bulletlol.png";
+            
+            const redbulletlol=new Image();
+            redbulletlol.src="res/redbulletlol.png";
+            
+            const firefly1=new Image();
+            firefly1.src="res/firefly1.png";
+            const firefly2=new Image();
+            firefly2.src="res/firefly2.png";
+            const firefly3=new Image();
+            firefly3.src="res/firefly3.png";
+
+
+
+            const crumble0=new Image();
+            crumble0.src="res/crumble.png";
+
+            const crumble1=new Image();
+            crumble1.src="res/crumble1.png";
+            const crumble2=new Image();
+            crumble2.src="res/crumble2.png";
+            const crumble3=new Image();
+            crumble3.src="res/crumble3.png";
+            const crumble4=new Image();
+            crumble4.src="res/crumble4.png";
+            const crumble5=new Image();
+            crumble5.src="res/crumble5.png";
+            const crumble6=new Image();
+            crumble6.src="res/crumble6.png";
+            const crumble7=new Image();
+            crumble7.src="res/crumble7.png";
+            const crumble8=new Image();
+            crumble8.src="res/crumble8.png";
+            const crumble9=new Image();
+            crumble9.src="res/crumble9.png";
+            const crumble10=new Image();
+            crumble10.src="res/crumble10.png";
+            const crumble11=new Image();
+            crumble11.src="res/crumble11.png";
+            const crumble12=new Image();
+            crumble12.src="res/crumble12.png";
+            const crumbles=[
+                crumble0,
+                crumble1,
+                crumble2,
+                crumble3,
+                crumble4,
+                crumble5,
+                crumble6,
+                crumble7,
+                crumble8,
+                crumble9,
+                crumble10,
+                crumble11,
+                crumble12
+            ];
+           
+        </script>
+        <script type="text/javascript" src="data/gameObject.js"></script>
+
+        <script type="text/javascript" src="data/audioPlayer.js"></script>
+        <!-- <script type="text/javascript" src="data/animationManager.js"></script> -->
+        <!--GAME OBJECTS-->
+        <div id="gameObject">
+            
+           
+            <script type="text/javascript" src="data/parallax.js"></script>
+            <script type="text/javascript" src="data/player.js"></script>
+            <script type="text/javascript" src="data/enemy.js"></script>
+            <script type="text/javascript" src="data/fireball.js"></script>
+            
+            <script type="text/javascript" src="data/house.js"></script>
+            <script type="text/javascript" src="data/tree.js"></script>
+            <script type="text/javascript" src="data/water.js"></script>
+            <script type="text/javascript" src="data/interior.js"></script>
+
+
+            
+            
+            <script type="text/javascript" src="data/minimap.js"></script>
+
+        </div>
+
+
+        
+        <script type="text/javascript" src="data/handler.js"></script>
+        <script type="text/javascript" src="data/mainmenu.js"></script>
+        <script type="text/javascript" src="data/ending.js"></script>
+        <script type="text/javascript" src="data/tutorial.js"></script>
+    </div>
+
+    <script type="text/javascript" src="data/main.js"></script>
+    <script type="text/javascript" src="data/keyInput.js"></script>
+
+    <div id="canvascontainer" style="position: relative;">
+
+    </div>
+    
+    <script type="text/javascript">
+        window.addEventListener('blur', () => {
+            
+            musicGainNode.gain.value=0;
+    Game.menu=true;
+});
+
+        // while(!Game.running){
+        //     if(audioLoadedCheck)Game.start();
+        // }
+            
+    </script>
+    <!-- <hr id="linebrakedev">
+    <textarea id="devConsole" rows="2" cols="50">Console</textarea>
+    <br>
+    <button id="devConsoleRun" onclick="runDevConsole();">RUN</button>
+    <br><br><br> -->
+    
+
+</body>
+</html>
+
+
+
