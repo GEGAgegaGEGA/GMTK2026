@@ -1,6 +1,6 @@
 # The Great Magus Hartburn
 
-![The Great Magus Hartburn](res/mm_tt.png)
+![The Great Magus Hartburn](./thumbnail.png)
 
 A browser-based action game created for **GMTK Game Jam 2026**, built around the theme **Count Down**.
 
